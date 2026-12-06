@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="100%" height="220">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1120"/>
+      <stop offset="55%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D2FF" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#A78BFA" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#00D2FF" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="220" rx="12" fill="url(#bgGrad)"/>
+
+  <!-- Subtle decorative wave -->
+  <path d="M0,165 C250,210 450,120 750,165 C950,195 1100,145 1200,160 L1200,220 L0,220 Z" fill="url(#waveGrad)"/>
+  <path d="M0,185 C300,145 600,215 900,175 C1050,155 1140,180 1200,185 L1200,220 L0,220 Z" fill="#00D2FF" fill-opacity="0.10"/>
+
+  <!-- Subtle accent dots -->
+  <circle cx="90" cy="45" r="3" fill="#00D2FF" opacity="0.6"/>
+  <circle cx="1110" cy="55" r="4" fill="#A78BFA" opacity="0.6"/>
+  <circle cx="1060" cy="140" r="2.5" fill="#00D2FF" opacity="0.5"/>
+
+  <!-- Main Title -->
+  <text x="600" y="98" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="48" font-weight="700" fill="#FFFFFF" letter-spacing="1">
+    Pushp Raj Shukla
+  </text>
+
+  <!-- Subtitle -->
+  <text x="600" y="140" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#BAE6FD" letter-spacing="0.5">
+    Senior DevSecOps Engineer &amp; Cloud Solutions Architect
+  </text>
+</svg>

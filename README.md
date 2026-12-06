@@ -1,7 +1,7 @@
 <div align="center">
 
-<!-- Animated Waving Gradient Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0A1120,50:1E293B,100:00D2FF&height=210&section=header&text=Pushp%20Raj%20Shukla&fontSize=52&fontColor=FFFFFF&fontAlignY=38&desc=Senior%20DevSecOps%20Engineer%20%26%20Cloud%20Solutions%20Architect&descSize=20&descAlignY=62&font=Outfit&animation=twinkling" width="100%" />
+<!-- Header Banner -->
+<img src="./banner.svg" width="100%" alt="Pushp Raj Shukla - Senior DevSecOps Engineer & Cloud Solutions Architect" />
 
 <!-- Dual Animated Typing SVGs -->
 <a href="https://git.io/typing-svg">
