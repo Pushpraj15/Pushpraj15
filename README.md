@@ -154,6 +154,48 @@ flowchart LR
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
+## 🛡️ DevSecOps Architecture (Secure • Automate • Deploy)
+
+```mermaid
+flowchart LR
+    Dev[Developer] -->|Code Commit| GH[GitHub]
+
+    subgraph CICD["CI/CD Pipeline (GitHub Actions)"]
+        direction LR
+        BT[Build & Test] --> SAST["SAST<br/>(SonarQube)"]
+        SAST --> DEP["Dependency Scan<br/>(Snyk)"]
+        DEP --> DKR[Docker Build]
+        DKR --> IMG["Image Scan<br/>(Trivy)"]
+    end
+
+    GH --> BT
+    IMG -->|Security Gates Passed| ACR[Container Registry]
+    ACR -->|Push Image| ARGO["GitOps<br/>(ArgoCD)"]
+    VAULT["Secrets Management<br/>(Vault / K8s Secrets)"] -.-> ARGO
+
+    subgraph K8S["Kubernetes Cluster (Security & Compliance: RBAC • Network Policies • Scanning • Alerting)"]
+        direction LR
+        K_DEP[Deployments] --> K_SVC[Services]
+        K_SVC --> K_ING[Ingress]
+        K_ING --> K_OPA["Policy<br/>(OPA)"]
+        K_OPA --> K_MON["Monitoring<br/>(Prometheus & Grafana)"]
+        K_MON --> K_FAL["Runtime Security<br/>(Falco)"]
+    end
+
+    ARGO -->|Auto Deploy| K_DEP
+    K_FAL --> PROD["Production<br/>(Users • Apps • Logs & Monitoring)"]
+```
+
+| Domain | Tooling | Role in Pipeline |
+| :--- | :--- | :--- |
+| **CI/CD & GitOps** | GitHub Actions, ArgoCD | Automated build, security gates, and declarative GitOps delivery |
+| **SAST & Dependencies** | SonarQube, Snyk | Static code analysis and third-party dependency vulnerability scanning |
+| **Container & Secrets** | Docker, Trivy, HashiCorp Vault / K8s Secrets | Container image scanning and centralized secrets management |
+| **Kubernetes Security** | OPA, Falco, RBAC, Network Policies | Admission policy enforcement and eBPF runtime threat detection |
+| **Observability** | Prometheus, Grafana | Cluster metrics, alerting, and production log monitoring |
+
+<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
+
 ## 🔐 2. Governance, Secrets & Administrative Access
 
 - **Azure Policy:** Enforces organizational compliance, allowed regions (India & USA), and mandatory NSG/tagging standards across subscriptions.
